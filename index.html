@@ -973,20 +973,7 @@ async function deleteImageFromDB(key){
 
 // 솔플 미션표 펼침 수정형 텍스트 카드 관리
 const SOLO_CARDS_KEY = 'wwz-solo-mission-cards-v1';
-let soloMissionCards = [
-  {
-    id: 'solo_card_1',
-    title: '솔로 플레이 규칙 안내',
-    content: '펼쳐서 솔로 플레이 설명 내용을 입력하세요.',
-    expanded: false
-  },
-  {
-    id: 'solo_card_2',
-    title: '진행 및 예외 기준',
-    content: '펼쳐서 세부 설명을 입력하세요.',
-    expanded: false
-  }
-];
+let soloMissionCards = [{"id":"solo_card_1","title":"극한 · 멸종 노봇","content":"1. 봇을 처음부터 제거하고 게임을 진행합니다.\n이로 인해 필드의 아이템 배치가 적어지지만,\n팀의 평균 체력을 보존하기 유리해\n상대적으로 무기 파밍 확률이 높아집니다.\n\n2. 어떤 클래스든 좀비에게 붙잡혔을 때 탈출 보정으로서\n학살자의 '전장의 함성' 스킬을 적용받습니다.\n\n3. 약 2인 물량을 혼자서 막아내야 합니다.","expanded":false},{"id":"solo_card_2","title":"극한 · 멸종 삼봇","content":"1. 봇과 함께 게임을 진행합니다\n이로 인해 필드의 아이템 배치가 많아지지만,\n팀의 평균 체력을 보존하기 불리해\n상대적으로 치료 키트 파밍 확률이 높아집니다.\n\n2. 좀비 어그로 분산, 아이템 운반 등\n이와 같은 봇의 이점을 모두 활용할 수 있지만,\n봇이 사망할수록 더 위험에 노출될 수 있습니다.\n\n3. 약 4인 물량을 봇과 함께 막아내야 합니다.\n( 플레이어가 막아내는 물량 약 3인 )","expanded":false},{"id":"solo_card_mx7hmn5l_vrv","title":"극한 데드봇","content":"1. 돌연변이 '단 한 목숨' 옵션 적용 후 인게임에서\n봇을 전부 영구 사망시키고 게임을 진행합니다.\n\n2. 노봇·삼봇의 이점을 모두 상쇄시키고,\n약 4인 물량을 혼자서 막아내야 합니다.","expanded":false},{"id":"solo_card_mx7hwejs_69r","title":"멸종 데드봇","content":"1. 봇과 함께 게임을 진행하고, 사망시키며\n봇이 정해진 리스폰 구역에서 부활할 때마다 계속 사살해야 합니다.\n\n2. 노봇·삼봇의 이점을 모두 상쇄시키고,\n봇을 사살하면서, 약 4인 물량을 혼자서 막아내야 합니다.","expanded":false},{"id":"solo_card_mx7i4pum_rkr","title":"노 데미지 클리어!","content":"추가 체력 상태에서는 피격을 허용하고, 원피는 온전히 보존해야 하며\n게임은 결과 현황판의 받은 피해량 0을 목표로 클리어해야 합니다.","expanded":false},{"id":"solo_card_mx7i6jop_y0g","title":"노 히트 클리어!","content":"추가 체력 효과는 필요하지 않으며\n게임은 단 한 번의 피격도 허용하지 않고 클리어해야 합니다.","expanded":false}];
 
 function escapeHtmlAttr(str){
   return String(str || '')
@@ -1819,7 +1806,7 @@ $('exportViewer')?.addEventListener('click',()=>{
    code=code.replace(/const episodes=\[[^;]+;/,`const episodes=${JSON.stringify(epData)};`);
    code=code.replace(/const clears=\[[^;]+;/,`const clears=${JSON.stringify(clData)};`);
    code=code.replace(/let extraNotes=\[[^;]+;/,`let extraNotes=${JSON.stringify(extraNotes)};`);
-   code=code.replace(/let soloMissionCards=\[[\s\S]*?\n\];/,`let soloMissionCards=${JSON.stringify(soloMissionCards)};`);
+   code=code.replace(/let soloMissionCards\s*=\s*\[[\s\S]*?\];/, `let soloMissionCards = ${JSON.stringify(soloMissionCards)};`);
    code='const IS_VIEWER_EXPORT = true;\n' + code;
    code=code.replace("if(typeof IS_VIEWER_EXPORT === 'undefined'){", "if(typeof IS_VIEWER_EXPORT === 'undefined'){");
    script.textContent=code;

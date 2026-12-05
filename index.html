@@ -2502,12 +2502,20 @@ body.viewer-mode .card.is-locked-for-viewer {
 body.viewer-mode .thumb,body.viewer-mode .choice-thumb,body.viewer-mode .class-mini-thumb,body.viewer-mode .avatar,body.viewer-mode .avatar img{pointer-events:none!important;user-select:none!important;-webkit-user-drag:none!important}
 /* 모바일 2열 카드 표시 최적화 */
 @media (max-width: 700px) {
+  .links {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 8px !important;
+  }
   .cards,
   .choice-cards,
-  .solo-mission-grid,
   .section.class-select-compact .class-select-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
     gap: 8px !important;
+  }
+  .solo-mission-grid {
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 10px !important;
   }
   .solo-text-card {
     padding: 10px 10px !important;

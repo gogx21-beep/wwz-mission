@@ -4187,6 +4187,7 @@ $('exportViewer')?.addEventListener('click',()=>{
    code=code.replace(/const clears=\[[^;]+;/,`const clears=${JSON.stringify(clData)};`);
    code=code.replace(/let extraNotes=\[[^;]+;/,`let extraNotes=${JSON.stringify(extraNotes)};`);
    code=code.replace(/let\s+soloMissionCards\s*=\s*\[[\s\S]*?\n\];/,`let soloMissionCards=${JSON.stringify(soloMissionCards)};`);
+   if(!code.includes('let soloMissionCards='+JSON.stringify(soloMissionCards)+';')){throw new Error('솔로 플레이 설명을 시청자용 파일에 포함하지 못했습니다. 다시 내보내 주세요.');}
    code='const IS_VIEWER_EXPORT = true;\n' + code;
    code=code.replace("if(typeof IS_VIEWER_EXPORT === 'undefined'){", "if(typeof IS_VIEWER_EXPORT === 'undefined'){");
    script.textContent=code;

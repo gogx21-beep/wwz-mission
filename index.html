@@ -4186,7 +4186,7 @@ $('exportViewer')?.addEventListener('click',()=>{
    code=code.replace(/const episodes=\[[^;]+;/,`const episodes=${JSON.stringify(epData)};`);
    code=code.replace(/const clears=\[[^;]+;/,`const clears=${JSON.stringify(clData)};`);
    code=code.replace(/let extraNotes=\[[^;]+;/,`let extraNotes=${JSON.stringify(extraNotes)};`);
-   code=code.replace(/let soloMissionCards=\[[\s\S]*?\n\];/,`let soloMissionCards=${JSON.stringify(soloMissionCards)};`);
+   code=code.replace(/let\s+soloMissionCards\s*=\s*\[[\s\S]*?\n\];/,`let soloMissionCards=${JSON.stringify(soloMissionCards)};`);
    code='const IS_VIEWER_EXPORT = true;\n' + code;
    code=code.replace("if(typeof IS_VIEWER_EXPORT === 'undefined'){", "if(typeof IS_VIEWER_EXPORT === 'undefined'){");
    script.textContent=code;

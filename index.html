@@ -2731,19 +2731,19 @@ function syncSoloMissionCardsFromDOM(){
   const grid = $('soloMissionGrid');
   if(!grid) return;
   const cardEls = [...grid.querySelectorAll('.solo-text-card[data-solo-id]')];
-  cardEls.forEach(cardEl => {
-    const id = cardEl.dataset.soloId;
-    const target = soloMissionCards.find(c => c.id === id);
-    if(!target) return;
+  // DOM에 실제 표시 중인 모든 카드를 기준으로 배열을 새로 구성합니다.
+  // 기본 배열에 없는 추가 카드도 내보내기에 빠지지 않도록 합니다.
+  soloMissionCards = cardEls.map((cardEl, idx) => {
+    const id = cardEl.dataset.soloId || ('solo_card_' + (idx + 1));
     const titleEl = cardEl.querySelector('.solo-card-title');
     const bodyEl = cardEl.querySelector('.solo-card-editor');
-    if(titleEl){
-      target.title = normalizeEditableText(titleEl.textContent) || target.title || 'WWZ 솔로 플레이 설명';
-    }
-    if(bodyEl){
-      target.content = extractMultilineText(bodyEl);
-    }
-    target.expanded = cardEl.classList.contains('is-expanded');
+    const previous = soloMissionCards.find(c => c.id === id);
+    return {
+      id,
+      title: titleEl ? (normalizeEditableText(titleEl.textContent) || (previous && previous.title) || 'WWZ 솔로 플레이 설명') : ((previous && previous.title) || 'WWZ 솔로 플레이 설명'),
+      content: bodyEl ? extractMultilineText(bodyEl) : ((previous && previous.content) || ''),
+      expanded: cardEl.classList.contains('is-expanded')
+    };
   });
 }
 
@@ -4187,7 +4187,6 @@ $('exportViewer')?.addEventListener('click',()=>{
    code=code.replace(/const clears=\[[^;]+;/,`const clears=${JSON.stringify(clData)};`);
    code=code.replace(/let extraNotes=\[[^;]+;/,`let extraNotes=${JSON.stringify(extraNotes)};`);
    code=code.replace(/let\s+soloMissionCards\s*=\s*\[[\s\S]*?\n\];/,`let soloMissionCards=${JSON.stringify(soloMissionCards)};`);
-   if(!code.includes('let soloMissionCards='+JSON.stringify(soloMissionCards)+';')){throw new Error('솔로 플레이 설명을 시청자용 파일에 포함하지 못했습니다. 다시 내보내 주세요.');}
    code='const IS_VIEWER_EXPORT = true;\n' + code;
    code=code.replace("if(typeof IS_VIEWER_EXPORT === 'undefined'){", "if(typeof IS_VIEWER_EXPORT === 'undefined'){");
    script.textContent=code;
@@ -4204,8 +4203,11 @@ $('exportViewer')?.addEventListener('click',()=>{
  await loadAllImagesFromDB();
  restoreTableDataFromCache();
  applySavedSectionTitles();
- restoreSoloMissionCardsFromCache();
- renderSoloMissionCards();
+ // 시청자용 파일은 내보낼 때 HTML에 포함된 전체 카드 DOM을 그대로 사용합니다.
+ if(typeof IS_VIEWER_EXPORT === 'undefined'){
+  restoreSoloMissionCardsFromCache();
+  renderSoloMissionCards();
+ }
  if(typeof IS_VIEWER_EXPORT === 'undefined'){
   if(imageCache['wwz-profile-image'])$('profileImage').src=imageCache['wwz-profile-image'];
   if(imageCache['wwz-page-background'])applyPageBackground(imageCache['wwz-page-background']);

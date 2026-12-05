@@ -2499,7 +2499,61 @@ body.viewer-mode .card.is-locked-for-viewer {
 .image-tools,input[type="file"],.reset-image,#profileUpload,#addSoloMissionCardBtn,.solo-del-btn,.section:not(.solo-mission-box) .add-item-btn,.delete-item-btn,.move-item-group,.multi-select-toggle,.extra-notes-header,.add-note-line-btn,.delete-note-line-btn{display:none!important}
 #toggleAllSoloMissionCardsBtn{cursor:pointer!important}
 .card,.chip{cursor:pointer!important;user-select:none!important}
-body.viewer-mode .thumb,body.viewer-mode .choice-thumb,body.viewer-mode .class-mini-thumb,body.viewer-mode .avatar,body.viewer-mode .avatar img{pointer-events:none!important;user-select:none!important;-webkit-user-drag:none!important}</style>
+body.viewer-mode .thumb,body.viewer-mode .choice-thumb,body.viewer-mode .class-mini-thumb,body.viewer-mode .avatar,body.viewer-mode .avatar img{pointer-events:none!important;user-select:none!important;-webkit-user-drag:none!important}
+/* 모바일 2열 카드 표시 최적화 */
+@media (max-width: 700px) {
+  .cards,
+  .choice-cards,
+  .solo-mission-grid,
+  .section.class-select-compact .class-select-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 8px !important;
+  }
+  .solo-text-card {
+    padding: 10px 10px !important;
+    border-radius: 12px !important;
+  }
+  .solo-card-top {
+    gap: 4px !important;
+  }
+  .solo-card-title {
+    max-width: 100% !important;
+    font-size: 14px !important;
+    line-height: 1.3 !important;
+  }
+  .solo-toggle-btn {
+    padding: 4px 7px !important;
+    font-size: 11.5px !important;
+    border-radius: 7px !important;
+  }
+  .solo-card-editor {
+    font-size: 13.5px !important;
+    line-height: 1.48 !important;
+  }
+  .card strong,
+  .card.selected strong {
+    font-size: 14.5px !important;
+    line-height: 1.3 !important;
+  }
+  .card .price,
+  .card.selected .price {
+    font-size: 14px !important;
+  }
+  .choice-label,
+  .choice-amount,
+  .section.class-select-compact .class-select-chip,
+  .section.class-select-compact .class-select-label {
+    font-size: 13.5px !important;
+    line-height: 1.3 !important;
+  }
+  .section.class-select-compact .class-mini-thumb {
+    width: 30px !important;
+    height: 30px !important;
+    flex: 0 0 30px !important;
+  }
+}
+
+</style>
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="preconnect" href="https://fonts.googleapis.com">
